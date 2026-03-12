@@ -198,8 +198,8 @@ const resources = {
       a7: "Oui, le jeu est distribué via Steam, la plateforme de jeu la plus sécurisée au monde. Il n'y a aucun logiciel tiers suspect à installer.",
       q8: "Puis-je utiliser un VPN pour jouer ?",
       a8: "Non, l'utilisation de VPN ou de serveurs proxy est strictement interdite pour accéder au jeu via cette offre. Vous devez utiliser votre connexion internet domestique standard.",
-      q9: "Quelle est la configuration requise ?",
-      a9: "Minimale :\nSystème d'exploitation : Windows 10 64-bit Operating System\nProcesseur : Intel Core i5-4460\nMémoire vive : 8 GB de mémoire\nGraphiques : Nvidia GTX 750ti 4G / AMD Radeon RX550\nDirectX : Version 11\nRéseau : connexion internet haut débit\nEspace disque : 90 GB d'espace disque disponible\nNotes supplémentaires : SSD is highly recommended\n\nRecommandée :\nSystème d'exploitation : Windows 10 64-bit Operating System\nProcesseur : Intel Core i7-7700\nMémoire vive : 16 GB de mémoire\nGraphiques : Nvidia GTX 1060 6G / AMD Radeon RX 580 2304SP / Intel ARC A380\nDirectX : Version 12\nRéseau : connexion internet haut débit\nEspace disque : 90 GB d'espace disque disponible\nNotes supplémentaires : SSD is highly recommended"
+      q9: "What are the system requirements?",
+      a9: "Minimum:\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-4460\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 750ti 4G / AMD Radeon RX550\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 90 GB available space\nAdditional Notes: SSD is highly recommended\n\nRecommended:\nOS: Windows 10 64-bit\nProcessor: Intel Core i7-7700\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 1060 6G / AMD Radeon RX 580 2304SP / Intel ARC A380\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 90 GB available space\nAdditional Notes: SSD is highly recommended"
     },
     cta: {
       title: "VOTRE ESCOUADE VOUS ATTEND.",
