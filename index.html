@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survive the Evolution. Build Your Sanctuary. Fight the Supernatural.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-zinc-950 text-zinc-50 font-sans selection:bg-cyan-900 selection:text-white">
+    
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+        <div class="flex items-center">
+          <img 
+            src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/logo.png" 
+            alt="Once Human Logo" 
+            class="h-8 md:h-10 object-contain"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        
+        <div class="flex items-center gap-4 md:gap-6">
+          <div class="relative">
+            <button 
+              id="lang-btn"
+              class="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors py-2"
+            >
+              <i data-lucide="languages" class="w-5 h-5"></i>
+              <span id="current-lang" class="hidden md:inline uppercase text-sm font-bold">EN</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+            </button>
+            
+            <div id="lang-menu" class="hidden absolute right-0 mt-2 w-40 bg-zinc-900 border border-zinc-800 rounded-lg shadow-xl transition-all duration-200 overflow-hidden z-50">
+              <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-3 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">English</button>
+              <button onclick="changeLanguage('fr')" class="w-full text-left px-4 py-3 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">Français</button>
+              <button onclick="changeLanguage('de')" class="w-full text-left px-4 py-3 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">Deutsch</button>
+              <button onclick="changeLanguage('nl')" class="w-full text-left px-4 py-3 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">Nederlands</button>
+            </div>
+          </div>
+          
+          <a 
+            href="https://to.wendiro.com/u?k=24c3cf9a5dde4dd896352d1314e9aacd&via=23504" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="hidden sm:flex items-center justify-center gap-2 text-white text-sm font-bold py-2.5 px-6 uppercase tracking-wider cta-stardust"
+          >
+            <i data-lucide="download" class="w-4 h-4 relative z-10"></i>
+            <span class="relative z-10" data-i18n="header.play">PLAY NOW</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-[80vh] flex items-center justify-center overflow-hidden pt-14">
+      <div class="absolute inset-0 z-0 bg-zinc-950">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline
+          class="w-full h-full object-cover opacity-90"
+        >
+          <source src="https://oncehuman.v.easebar.com/2026/0119/20260119.mp4" type="video/mp4" />
+        </video>
+        <div class="absolute inset-0 bg-[repeating-linear-gradient(transparent,transparent_2px,rgba(0,0,0,0.4)_2px,rgba(0,0,0,0.4)_4px)] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/20 via-zinc-950/50 to-zinc-950"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(9,9,11,0.8)_100%)]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center mt-4">
+        <img 
+          src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/logo.png" 
+          alt="Once Human Logo" 
+          class="w-full max-w-xs md:max-w-sm lg:max-w-md mb-4 drop-shadow-[0_0_25px_rgba(6,182,212,0.3)]"
+          referrerpolicy="no-referrer"
+        />
+        
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter mb-6 uppercase text-white" style="text-shadow: 0 0 20px rgba(0,0,0,0.8)">
+          <span data-i18n="hero.subtitle">The New Open World</span> <br class="hidden md:block" />
+          <span class="text-cyan-400" style="text-shadow: 0 0 15px rgba(6,182,212,0.6), 0 0 30px rgba(6,182,212,0.4)" data-i18n="hero.title">Survival MMO</span> <span data-i18n="hero.suffix">Has Arrived</span>
+        </h1>
+        
+        <div class="relative mb-10 inline-block">
+          <div class="absolute -top-1 -left-1 w-6 h-6 border-t-2 border-l-2 border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+          <div class="absolute -top-1 -right-1 w-6 h-6 border-t-2 border-r-2 border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+          <div class="absolute -bottom-1 -left-1 w-6 h-6 border-b-2 border-l-2 border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+          <div class="absolute -bottom-1 -right-1 w-6 h-6 border-b-2 border-r-2 border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+          
+          <p class="relative text-lg md:text-xl text-zinc-200 max-w-3xl mx-auto leading-relaxed font-medium bg-zinc-950/70 px-6 py-4 backdrop-blur-md border border-zinc-800/50 shadow-[0_0_30px_rgba(0,0,0,0.8)]" data-i18n="hero.desc">
+            Explore a massive contaminated world, build your base, fight terrifying mutated creatures, and survive the apocalypse.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-4 w-full max-w-4xl">
+          <a 
+            href="https://to.wendiro.com/u?k=24c3cf9a5dde4dd896352d1314e9aacd&via=23504" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="group relative w-full max-w-md flex items-center justify-center gap-3 text-white text-2xl font-black py-4 px-8 uppercase tracking-wider cta-stardust"
+            style="text-shadow: 2px 2px 4px rgba(0,0,0,0.6)"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-7 h-7 relative z-10 drop-shadow-md fill-current">
+              <path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/>
+            </svg>
+            <span class="relative z-10" data-i18n="hero.btn_steam">PLAY FREE ON PC</span>
+          </a>
+          
+          <div class="flex flex-row flex-wrap items-center justify-center gap-3 mt-4">
+            <div class="flex items-center gap-1.5 text-zinc-300 text-xs md:text-sm font-medium bg-zinc-950/60 px-3 py-1.5 rounded-full border border-zinc-700/50 backdrop-blur-md shadow-lg">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span data-i18n="hero.badge_free">Free to play</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-zinc-300 text-xs md:text-sm font-medium bg-zinc-950/60 px-3 py-1.5 rounded-full border border-zinc-700/50 backdrop-blur-md shadow-lg">
+              <i data-lucide="monitor" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span data-i18n="hero.badge_pc">Windows PC only</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-zinc-300 text-xs md:text-sm font-medium bg-zinc-950/60 px-3 py-1.5 rounded-full border border-zinc-700/50 backdrop-blur-md shadow-lg">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span data-i18n="hero.badge_coop">Play solo or with friends</span>
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-center mt-4">
+            <div class="flex items-center gap-3 md:gap-4 text-zinc-200 text-base md:text-lg font-medium bg-zinc-950/70 px-8 py-4 md:px-10 md:py-5 rounded-full border border-emerald-500/40 backdrop-blur-md shadow-[0_0_25px_rgba(16,185,129,0.25)]">
+              <div class="relative flex h-4 w-4 md:h-5 md:w-5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 md:h-5 md:w-5 bg-emerald-500"></span>
+              </div>
+              <span id="survivors-count" class="text-2xl md:text-3xl font-black text-white tracking-tight">1 311 457</span>
+              <span class="text-emerald-400 uppercase text-sm md:text-base font-bold tracking-widest" data-i18n="hero.live_survivors">SURVIVORS CONNECTED RIGHT NOW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Social Proof Section -->
+    <section class="py-16 bg-zinc-950 border-b border-zinc-900 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-zinc-800">
+          <div class="flex flex-col items-center justify-center pt-4 md:pt-0">
+            <div class="text-4xl font-black text-white mb-2 tracking-tighter flex items-center gap-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+              <span>10M+</span> <i data-lucide="download" class="w-8 h-8 text-cyan-400"></i>
+            </div>
+            <div class="text-zinc-400 uppercase tracking-widest text-sm font-bold" data-i18n="stats.players">Downloads</div>
+          </div>
+          <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+            <div class="text-4xl font-black text-white mb-2 tracking-tighter flex items-center gap-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+              <span>77.3%</span> <i data-lucide="star" class="w-8 h-8 text-yellow-500 fill-yellow-500"></i>
+            </div>
+            <div class="text-zinc-400 uppercase tracking-widest text-sm font-bold" data-i18n="stats.rating">Positive Reviews</div>
+          </div>
+          <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+            <div class="flex items-center justify-center mb-2">
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" 
+                alt="Steam Logo" 
+                class="w-12 h-12"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="text-zinc-400 uppercase tracking-widest text-sm font-bold" data-i18n="stats.trending">Trending on Steam</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gameplay Section -->
+    <section class="py-24 relative z-10 bg-zinc-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4" data-i18n="gameplay.title">DEFY THE APOCALYPSE</h2>
+          <p class="text-cyan-400 max-w-2xl mx-auto" data-i18n="gameplay.desc">Master the contaminated wasteland. Your choices determine if you become the hunter or the hunted.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="group relative rounded-2xl overflow-hidden border border-zinc-800 h-[400px] bg-zinc-900 shadow-xl">
+            <img 
+              src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/ss_c22678575e3790f85d1ee047022bfef5c3555056.1920x1080.jpg" 
+              alt="Survival" 
+              class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100"
+              referrerpolicy="no-referrer"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent"></div>
+            
+            <div class="absolute inset-0 p-8 flex flex-col justify-end">
+              <div class="w-14 h-14 bg-zinc-900/80 backdrop-blur-md rounded-xl flex items-center justify-center mb-6 border border-zinc-700/50 text-cyan-400 group-hover:scale-110 transition-transform group-hover:bg-cyan-950/80 group-hover:border-cyan-500/50">
+                <i data-lucide="hammer" class="w-7 h-7"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-3 text-white" data-i18n="gameplay.c1_title">Survival & Craft</h3>
+              <p class="text-zinc-300 leading-relaxed" data-i18n="gameplay.c1_desc">
+                Scavenge for resources in a hostile environment. Manage your sanity, craft essential gear, and adapt to the ever-changing Stardust pollution.
+              </p>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl overflow-hidden border border-zinc-800 h-[400px] bg-zinc-900 shadow-xl">
+            <img 
+              src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/ss_78c7278d10652c5369891393782d84b6934176c5.1920x1080.jpg" 
+              alt="Build" 
+              class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100"
+              referrerpolicy="no-referrer"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent"></div>
+            
+            <div class="absolute inset-0 p-8 flex flex-col justify-end">
+              <div class="w-14 h-14 bg-zinc-900/80 backdrop-blur-md rounded-xl flex items-center justify-center mb-6 border border-zinc-700/50 text-cyan-400 group-hover:scale-110 transition-transform group-hover:bg-cyan-950/80 group-hover:border-cyan-500/50">
+                <i data-lucide="shield" class="w-7 h-7"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-3 text-white" data-i18n="gameplay.c2_title">Build your Sanctuary</h3>
+              <p class="text-zinc-300 leading-relaxed" data-i18n="gameplay.c2_desc">
+                Construct your base anywhere in the open world. Fortify your defenses against nighttime horrors and rival factions looking to raid your loot.
+              </p>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl overflow-hidden border border-zinc-800 h-[400px] bg-zinc-900 shadow-xl">
+            <img 
+              src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/ss_ce690aa878d1d6bb8ccb0840b45d86fcb7508ee5.1920x1080.jpg" 
+              alt="Combat" 
+              class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100"
+              referrerpolicy="no-referrer"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent"></div>
+            
+            <div class="absolute inset-0 p-8 flex flex-col justify-end">
+              <div class="w-14 h-14 bg-zinc-900/80 backdrop-blur-md rounded-xl flex items-center justify-center mb-6 border border-zinc-700/50 text-cyan-400 group-hover:scale-110 transition-transform group-hover:bg-cyan-950/80 group-hover:border-cyan-500/50">
+                <i data-lucide="skull" class="w-7 h-7"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-3 text-white" data-i18n="gameplay.c3_title">Slay the Unknown</h3>
+              <p class="text-zinc-300 leading-relaxed" data-i18n="gameplay.c3_desc">
+                Face grotesque, otherworldly bosses known as Deviants. Team up or go solo to secure rare anomalies and powerful weapons.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gameplay Showcase Section -->
+    <section class="py-24 relative z-10 border-b border-zinc-800 bg-fixed bg-center bg-cover" style="background-image: url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/ss_78c7278d10652c5369891393782d84b6934176c5.1920x1080.jpg')">
+      <div class="absolute inset-0 bg-zinc-950/85"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4" data-i18n="showcase.title">GAMEPLAY SHOWCASE</h2>
+          <p class="text-cyan-400 max-w-2xl mx-auto" data-i18n="showcase.desc">Experience the ultimate post-apocalyptic survival MMO.</p>
+        </div>
+
+        <div class="space-y-24">
+          <!-- Feature 1 -->
+          <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="w-full lg:w-1/2 space-y-6">
+              <h3 class="text-3xl font-bold text-white uppercase tracking-tight" data-i18n="showcase.f1_title">Survive in the wilderness</h3>
+              <p class="text-zinc-400 text-lg leading-relaxed" data-i18n="showcase.f1_desc">
+                You wake up in the middle of nowhere...
+              </p>
+            </div>
+            <div class="w-full lg:w-1/2">
+              <div class="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl shadow-cyan-900/20 relative group bg-zinc-950">
+                <video autoplay loop muted playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/0b4e45fcad2456b08efd6ffd6a95bcda.poster.avif" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                  <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/0b4e45fcad2456b08efd6ffd6a95bcda.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+            <div class="w-full lg:w-1/2 space-y-6">
+              <h3 class="text-3xl font-bold text-white uppercase tracking-tight" data-i18n="showcase.f2_title">Fight against monsters</h3>
+              <p class="text-zinc-400 text-lg leading-relaxed" data-i18n="showcase.f2_desc">
+                Battle numerous enemies that are once human...
+              </p>
+            </div>
+            <div class="w-full lg:w-1/2">
+              <div class="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl shadow-cyan-900/20 relative group bg-zinc-950">
+                <video autoplay loop muted playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/9fb19adaf01135b5c74d4545182271aa.poster.avif" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                  <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/9fb19adaf01135b5c74d4545182271aa.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="w-full lg:w-1/2 space-y-6">
+              <h3 class="text-3xl font-bold text-white uppercase tracking-tight" data-i18n="showcase.f3_title">Customize weapons</h3>
+              <p class="text-zinc-400 text-lg leading-relaxed" data-i18n="showcase.f3_desc">
+                With about 100 gun blueprints...
+              </p>
+            </div>
+            <div class="w-full lg:w-1/2">
+              <div class="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl shadow-cyan-900/20 relative group bg-zinc-950">
+                <video autoplay loop muted playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/5ce310a2cfbd3ca4be4e4eec717b7fac.poster.avif" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                  <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/5ce310a2cfbd3ca4be4e4eec717b7fac.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+            <div class="w-full lg:w-1/2 space-y-6">
+              <h3 class="text-3xl font-bold text-white uppercase tracking-tight" data-i18n="showcase.f4_title">Build territory</h3>
+              <p class="text-zinc-400 text-lg leading-relaxed" data-i18n="showcase.f4_desc">
+                Use Territory Core to build a house of your own...
+              </p>
+            </div>
+            <div class="w-full lg:w-1/2">
+              <div class="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl shadow-cyan-900/20 relative group bg-zinc-950">
+                <video autoplay loop muted playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/45c03fae8ce89d9cb0e2e487eb85ccc4.poster.avif" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                  <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/45c03fae8ce89d9cb0e2e487eb85ccc4.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="w-full lg:w-1/2 space-y-6">
+              <h3 class="text-3xl font-bold text-white uppercase tracking-tight" data-i18n="showcase.f5_title">Find out the truth</h3>
+              <p class="text-zinc-400 text-lg leading-relaxed" data-i18n="showcase.f5_desc">
+                Delve into the truth of Stardust...
+              </p>
+            </div>
+            <div class="w-full lg:w-1/2">
+              <div class="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl shadow-cyan-900/20 relative group bg-zinc-950">
+                <video autoplay loop muted playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/6a93a33aceaa3696addb891058fae574.poster.avif" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                  <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/extras/6a93a33aceaa3696addb891058fae574.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 flex justify-center">
+          <a 
+            href="https://to.wendiro.com/u?k=24c3cf9a5dde4dd896352d1314e9aacd&via=23504" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="group relative inline-flex flex-col items-center justify-center gap-2 text-white text-xl font-black py-4 px-10 uppercase tracking-wider cta-stardust text-center"
+            style="text-shadow: 2px 2px 4px rgba(0,0,0,0.6)"
+          >
+            <span class="relative z-10" data-i18n="showcase.btn">START YOUR SURVIVAL JOURNEY</span>
+            <div class="flex items-center justify-center gap-3 relative z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-6 h-6 drop-shadow-md fill-current">
+                <path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-6 h-6 drop-shadow-md fill-current">
+                <path d="M18.102 12.129c0-0 0-0 0-0.001 0-1.564 1.268-2.831 2.831-2.831s2.831 1.268 2.831 2.831c0 1.564-1.267 2.831-2.831 2.831-0 0-0 0-0.001 0h0c-0 0-0 0-0.001 0-1.563 0-2.83-1.267-2.83-2.83 0-0 0-0 0-0.001v0zM24.691 12.135c0-2.081-1.687-3.768-3.768-3.768s-3.768 1.687-3.768 3.768c0 2.081 1.687 3.768 3.768 3.768v0c2.080-0.003 3.765-1.688 3.768-3.767v-0zM10.427 23.76l-1.841-0.762c0.524 1.078 1.611 1.808 2.868 1.808 1.317 0 2.448-0.801 2.93-1.943l0.008-0.021c0.155-0.362 0.246-0.784 0.246-1.226 0-1.757-1.424-3.181-3.181-3.181-0.405 0-0.792 0.076-1.148 0.213l0.022-0.007 1.903 0.787c0.852 0.364 1.439 1.196 1.439 2.164 0 1.296-1.051 2.347-2.347 2.347-0.324 0-0.632-0.066-0.913-0.184l0.015 0.006zM15.974 1.004c-7.857 0.001-14.301 6.046-14.938 13.738l-0.004 0.054 8.038 3.322c0.668-0.462 1.495-0.737 2.387-0.737 0.001 0 0.002 0 0.002 0h-0c0.079 0 0.156 0.005 0.235 0.008l3.575-5.176v-0.074c0.003-3.12 2.533-5.648 5.653-5.648 3.122 0 5.653 2.531 5.653 5.653s-2.531 5.653-5.653 5.653h-0.131l-5.094 3.638c0 0.065 0.005 0.131 0.005 0.199 0 0.001 0 0.002 0 0.003 0 2.342-1.899 4.241-4.241 4.241-2.047 0-3.756-1.451-4.153-3.38l-0.005-0.027-5.755-2.383c1.841 6.345 7.601 10.905 14.425 10.905 8.281 0 14.994-6.713 14.994-14.994s-6.713-14.994-14.994-14.994c-0 0-0.001 0-0.001 0h0z"></path>
+              </svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Friction Reduction Section -->
+    <section class="py-24 bg-zinc-900 border-y border-zinc-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+          <div class="w-full md:w-1/2">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6" data-i18n="friction.title">WHY PLAY ONCE HUMAN?</h2>
+            <ul class="space-y-6">
+              <li class="flex items-start gap-4">
+                <div class="mt-1 bg-cyan-500/10 p-2 rounded-lg text-cyan-400">
+                  <i data-lucide="download" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold" data-i18n="friction.f1_title">100% Free to Play</h4>
+                  <p class="text-zinc-400" data-i18n="friction.f1_desc">Jump right in. No pay-to-win mechanics, just pure survival skill and strategy.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="mt-1 bg-cyan-500/10 p-2 rounded-lg text-cyan-400">
+                  <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold" data-i18n="friction.f2_title">Massive Open World</h4>
+                  <p class="text-zinc-400" data-i18n="friction.f2_desc">Explore seamlessly without loading screens. Every region holds unique threats and rewards.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="mt-1 bg-cyan-500/10 p-2 rounded-lg text-cyan-400">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold" data-i18n="friction.f3_title">Co-op & PvP Modes</h4>
+                  <p class="text-zinc-400" data-i18n="friction.f3_desc">Survive together in PvE servers or fight for dominance and resources in hardcore PvP.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="w-full md:w-1/2">
+            <div class="aspect-video rounded-2xl overflow-hidden border border-zinc-700 relative group">
+              <img 
+                src="https://www.oncehuman.game/pc/fab/20250114111146/img/kv20260112_1f38dace.jpg" 
+                alt="Once Human Gameplay Showcase" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                referrerpolicy="no-referrer"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 border-y border-zinc-900 relative z-10 bg-fixed bg-center bg-cover" style="background-image: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2139460/ae02d8ce10f7613c9132227271298ad8266707dc/ss_ae02d8ce10f7613c9132227271298ad8266707dc.1920x1080.jpg')">
+      <div class="absolute inset-0 bg-zinc-950/85"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4" data-i18n="testimonials.title">WHAT PLAYERS ARE SAYING</h2>
+          <p class="text-cyan-400 max-w-2xl mx-auto" data-i18n="testimonials.desc">Join thousands of survivors already exploring the wasteland.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <!-- Testimonial 1 -->
+          <div class="bg-zinc-900/60 backdrop-blur-md border border-zinc-800/50 p-8 rounded-2xl relative hover:bg-zinc-900/80 transition-colors">
+            <div class="absolute top-6 right-6 text-zinc-800">
+              <i data-lucide="quote" class="w-10 h-10"></i>
+            </div>
+            <div class="flex items-center gap-1 mb-6">
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+            </div>
+            <p class="text-zinc-300 italic mb-8 text-lg leading-relaxed" data-i18n="testimonials.t1_text">
+              "The base building is incredibly deep, and the monster designs are genuinely terrifying. Best free-to-play survival game I've touched in years."
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-zinc-800 overflow-hidden border border-zinc-700">
+                <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Player avatar" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <div class="text-white font-bold">GhostReaper99</div>
+                <div class="text-cyan-400 text-sm font-medium" data-i18n="testimonials.t1_time">340 hrs on record</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="bg-zinc-900/60 backdrop-blur-md border border-zinc-800/50 p-8 rounded-2xl relative hover:bg-zinc-900/80 transition-colors">
+            <div class="absolute top-6 right-6 text-zinc-800">
+              <i data-lucide="quote" class="w-10 h-10"></i>
+            </div>
+            <div class="flex items-center gap-1 mb-6">
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+              <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+            </div>
+            <p class="text-zinc-300 italic mb-8 text-lg leading-relaxed" data-i18n="testimonials.t2_text">
+              "Finally an MMO where the world actually feels dangerous. Teaming up with my squad to take down a Great One was the most intense gaming moment of 2024."
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-zinc-800 overflow-hidden border border-zinc-700">
+                <img src="https://i.pravatar.cc/150?u=a042581f4e29026024d" alt="Player avatar" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <div class="text-white font-bold">SarahSurvives</div>
+                <div class="text-cyan-400 text-sm font-medium" data-i18n="testimonials.t2_time">125 hrs on record</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-zinc-900 border-b border-zinc-800 relative z-10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 uppercase" data-i18n="faq.title">FREQUENTLY ASKED QUESTIONS</h2>
+          <p class="text-cyan-400 max-w-2xl mx-auto" data-i18n="faq.desc">Everything you need to know before diving into the world of Once Human.</p>
+        </div>
+        
+        <div class="space-y-4 mb-12">
+          <!-- FAQ Items -->
+          <div class="border border-zinc-800/50 rounded-xl bg-zinc-900/40 overflow-hidden transition-all duration-300">
+            <button class="faq-btn w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+              <span class="text-lg font-bold text-white" data-i18n="faq.q1">What type of gameplay is it?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 opacity-0">
+              <p class="text-zinc-400 leading-relaxed whitespace-pre-line" data-i18n="faq.a1">It's a mix of open-world survival, base building, and combat against supernatural creatures in a horror/sci-fi atmosphere.</p>
+            </div>
+          </div>
+
+          <div class="border border-zinc-800/50 rounded-xl bg-zinc-900/40 overflow-hidden transition-all duration-300">
+            <button class="faq-btn w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+              <span class="text-lg font-bold text-white" data-i18n="faq.q2">Can I play with my friends?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 opacity-0">
+              <p class="text-zinc-400 leading-relaxed whitespace-pre-line" data-i18n="faq.a2">Absolutely. You can choose to play solo or join a squad to build and defend your settlements together.</p>
+            </div>
+          </div>
+
+          <div class="border border-zinc-800/50 rounded-xl bg-zinc-900/40 overflow-hidden transition-all duration-300">
+            <button class="faq-btn w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+              <span class="text-lg font-bold text-white" data-i18n="faq.q3">Is there player-versus-player (PvP) combat?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 opacity-0">
+              <p class="text-zinc-400 leading-relaxed whitespace-pre-line" data-i18n="faq.a3">The game is primarily focused on PvE (player versus environment), but there are PvP options depending on the modes and servers you choose to join.</p>
+            </div>
+          </div>
+          
+          <div class="border border-zinc-800/50 rounded-xl bg-zinc-900/40 overflow-hidden transition-all duration-300">
+            <button class="faq-btn w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+              <span class="text-lg font-bold text-white" data-i18n="faq.q4">Is the game really free?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-cyan-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 opacity-0">
+              <p class="text-zinc-400 leading-relaxed whitespace-pre-line" data-i18n="faq.a4">Yes, Once Human is a Free-to-Play game. You can explore the entire open world, build your base, and fight without any initial costs.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex flex-col items-center justify-center mt-12 gap-4">
+          <a 
+            href="https://store.steampowered.com/app/2139460/Once_Human/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative inline-flex items-center justify-center text-white text-xl md:text-2xl font-black py-4 px-8 md:py-5 md:px-12 uppercase tracking-wider cta-stardust text-center"
+            style="text-shadow: 2px 2px 4px rgba(0,0,0,0.6)"
+          >
+            <span class="relative z-10" data-i18n="faq.btn">DOWNLOAD NOW - FREE TO PLAY</span>
+          </a>
+          <p class="text-zinc-400 text-sm font-medium tracking-wide">Windows Only | No VPN required</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-32 relative overflow-hidden bg-fixed bg-center bg-cover border-t border-zinc-800" style="background-image: url('https://www.oncehuman.game/pc/gw/20250418171534/img/05_c4d9b9ef.png')">
+      <div class="absolute inset-0 bg-zinc-950/70"></div>
+      <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-6 text-white" style="text-shadow: 0 4px 16px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.8)" data-i18n="cta.title">
+          YOUR SQUAD IS WAITING.
+        </h2>
+        <p class="text-cyan-400 text-xl font-medium max-w-2xl mx-auto mb-10 drop-shadow-md" data-i18n="cta.desc">
+          Join millions of players in the ultimate post-apocalyptic survival experience.
+        </p>
+        
+        <a 
+          href="https://to.wendiro.com/u?k=24c3cf9a5dde4dd896352d1314e9aacd&via=23504" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="group relative inline-flex items-center justify-center gap-3 text-white text-2xl font-black py-5 px-12 uppercase tracking-wider cta-stardust"
+          style="text-shadow: 2px 2px 4px rgba(0,0,0,0.6)"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-7 h-7 relative z-10 drop-shadow-md fill-current">
+            <path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/>
+          </svg>
+          <span class="relative z-10" data-i18n="cta.btn">PLAY FREE NOW</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+        <div class="mb-6">
+          <img 
+            src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/logo.png" 
+            alt="Once Human Logo" 
+            class="h-10 md:h-12 object-contain opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <p class="text-zinc-600 text-sm max-w-2xl mb-6" data-i18n="footer.desc">
+          This is a promotional landing page. "Once Human" and all related assets are property of their respective owners. Available on Steam.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" src="https://raw.githubusercontent.com/thelordoz/sound/main/background-sound.mp3" loop></audio>
+
+    <!-- Audio Toggle Button -->
+    <button
+      id="audio-btn"
+      class="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-zinc-900/80 border border-zinc-700/50 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-all shadow-lg backdrop-blur-md"
+      aria-label="Toggle background sound"
+    >
+      <i id="icon-unmuted" data-lucide="volume-2" class="w-6 h-6"></i>
+      <i id="icon-muted" data-lucide="volume-x" class="w-6 h-6 hidden"></i>
+    </button>
+
+    <!-- Dynamic Toasts -->
+    <div 
+      id="toast"
+      class="fixed bottom-4 left-4 z-50 max-w-xs w-[calc(100%-2rem)] md:w-72 bg-zinc-950/90 border border-green-500/50 rounded-lg p-3 shadow-[0_0_15px_rgba(34,197,94,0.2)] backdrop-blur-md transition-all duration-500 ease-in-out flex items-start gap-2.5 -translate-x-full opacity-0"
+    >
+      <div class="flex-shrink-0 mt-0.5">
+        <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <p id="toast-text" class="text-xs text-zinc-200 font-medium leading-snug flex-grow font-sans">
+        Notification
+      </p>
+      <button 
+        id="toast-close"
+        class="flex-shrink-0 text-zinc-500 hover:text-white transition-colors"
+        aria-label="Fermer la notification"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
